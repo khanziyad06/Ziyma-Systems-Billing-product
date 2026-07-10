@@ -1,0 +1,147 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-bill-ink: var(--bill-ink);
+  --color-bill-red: var(--bill-red);
+  --color-bill-paper: var(--bill-paper);
+  --color-bill-line: var(--bill-line);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-serif-bill: "Playfair Display", "Georgia", serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* warm amber / cream palette — hex values for html2canvas compat */
+  --background: #fffbeb;                        /* cream */
+  --foreground: #292118;                        /* deep stone */
+
+  --card: #ffffff;
+  --card-foreground: #292118;
+  --popover: #ffffff;
+  --popover-foreground: #292118;
+
+  --primary: #b45309;                           /* amber-700 */
+  --primary-foreground: #fefce8;
+
+  --secondary: #f5f0e1;
+  --secondary-foreground: #5c4a2a;
+
+  --muted: #f3efe2;
+  --muted-foreground: #78716c;
+
+  --accent: #ede5d0;
+  --accent-foreground: #5c3d1e;
+
+  --destructive: #b91c1c;
+  --destructive-foreground: #fefce8;
+
+  --success: #059669;                           /* emerald-600 */
+  --success-foreground: #ecfdf5;
+  --warning: #d97706;
+  --warning-foreground: #292118;
+
+  --border: #e7e0d0;
+  --input: #e7e0d0;
+  --ring: #b45309;
+
+  /* bill (physical cash-memo look) */
+  --bill-paper: #fefcf3;
+  --bill-ink: #1e2a3a;                          /* pen blue-black */
+  --bill-red: #c0392b;                          /* stamp red */
+  --bill-line: #b5cfc0;                         /* faded ledger green line */
+
+  --sidebar: #fffbeb;
+  --sidebar-foreground: #292118;
+  --sidebar-primary: #b45309;
+  --sidebar-primary-foreground: #fefce8;
+  --sidebar-accent: #ede5d0;
+  --sidebar-accent-foreground: #5c3d1e;
+  --sidebar-border: #e7e0d0;
+  --sidebar-ring: #b45309;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* Larger tap targets on mobile */
+  button, [role="button"] {
+    touch-action: manipulation;
+  }
+  input, select, textarea {
+    font-size: 16px; /* prevent iOS zoom */
+  }
+}
+
+/* Bill printable surface */
+.bill-paper {
+  background-color: var(--bill-paper);
+  color: var(--bill-ink);
+  font-family: var(--font-serif-bill);
+  background-image:
+    linear-gradient(to bottom, transparent 0 27px, var(--bill-line) 27px 28px);
+  background-size: 100% 28px;
+}
+.bill-red {
+  color: var(--bill-red);
+}
+.bill-diamond {
+  background: var(--bill-red);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  font-weight: 900;
+}
+.bill-diamond > span {
+  transform: rotate(-45deg);
+}

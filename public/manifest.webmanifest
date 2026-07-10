@@ -1,0 +1,17 @@
+{
+  "name": "Ziyma Systems — Wholesale Billing",
+  "short_name": "Ziyma",
+  "description": "Wholesale billing & Credit tracking for shopkeepers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#b45309",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}
